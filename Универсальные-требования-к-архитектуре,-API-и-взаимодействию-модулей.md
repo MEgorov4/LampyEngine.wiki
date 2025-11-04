@@ -1,8 +1,3 @@
-# 📘 LampyEngine Module Specification v1.5
-### Универсальные требования к архитектуре, API и взаимодействию модулей
-
----
-
 ## 1. Общие положения
 1.1. Модуль — изолированный компонент движка, реализующий конкретный функциональный домен (Render, Audio, Resource, ECS, Physics, UI и т.д.).  
 1.2. Каждый модуль обязан реализовывать интерфейс `IModule` и методы:
@@ -46,13 +41,13 @@ auto& ecs    = Context::Get<ECSModule>();
 а также головные классы `RenderModule`, `AudioModule`, `ECSModule` и др.  
 3.3. Запрещено подключение внутренних реализаций:
 ```cpp
-// ❌ запрещено
+// запрещено
 #include "OpenGL/OpenGLShader.h"
 #include "Bullet/BulletRigidBody.h"
 ```
 3.4. Разрешено:
 ```cpp
-// ✅ допустимо
+// допустимо
 #include <RenderModule/IShader.h>
 #include <PhysicsModule/IPhysicsWorld.h>
 ```
